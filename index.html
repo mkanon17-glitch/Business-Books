@@ -1,40 +1,1150 @@
-📚 Quantum Book Store
-পছন্দের বই খুঁজুন এবং সরাসরি WhatsApp-এ অর্ডার করুন
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-      সব ক্যাটাগরি
-      ব্যবসা
-      আত্মউন্নয়ন
-      ইসলামিক
-      উপন্যাস
-    
-💰
-রিচ ড্যাড পুওর ড্যাড
-রবার্ট কিয়োসাকি
-৳350
-WhatsApp-এ অর্ডার করুন
-🧠
-দ্য সাইকোলজি অব মানি
-মরগান হাউজেল
-৳380
-WhatsApp-এ অর্ডার করুন
-⚡
-অ্যাটমিক হ্যাবিটস
-জেমস ক্লিয়ার
-৳420
-WhatsApp-এ অর্ডার করুন
-🎯
-দ্য ৭ হ্যাবিটস
-স্টিফেন কোভি
-৳400
-WhatsApp-এ অর্ডার করুন
-🕌
-ইসলামিক জীবনব্যবস্থা
-নমুনা লেখক
-৳300
-WhatsApp-এ অর্ডার করুন
-📖
-জনপ্রিয় বাংলা উপন্যাস
-নমুনা লেখক
-৳280
-WhatsApp-এ অর্ডার করুন
-© 2026 Quantum Book Store
+  <title>Quantum Book Store | অনলাইন বুকশপ</title>
+
+  <meta name="description"
+        content="Quantum Book Store থেকে আপনার পছন্দের বই খুঁজুন এবং সরাসরি WhatsApp-এ অর্ডার করুন।">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    :root{
+      --bg:#07111f;
+      --card:#101d30;
+      --card2:#15263e;
+      --green:#22c55e;
+      --blue:#38bdf8;
+      --yellow:#facc15;
+      --white:#ffffff;
+      --text:#d7e2ee;
+      --muted:#94a3b8;
+      --border:#2a3b55;
+    }
+
+    body{
+      font-family:Arial, sans-serif;
+      background:var(--bg);
+      color:var(--white);
+      line-height:1.6;
+    }
+
+    .container{
+      width:90%;
+      max-width:1180px;
+      margin:auto;
+    }
+
+    /* Navbar */
+
+    nav{
+      position:sticky;
+      top:0;
+      z-index:1000;
+      background:rgba(7,17,31,.96);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid var(--border);
+    }
+
+    .nav-wrap{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:20px;
+      padding:15px 0;
+    }
+
+    .brand{
+      font-size:22px;
+      font-weight:bold;
+      color:var(--white);
+    }
+
+    .brand span{
+      color:var(--green);
+    }
+
+    .nav-links{
+      display:flex;
+      gap:18px;
+    }
+
+    .nav-links a{
+      color:var(--text);
+      text-decoration:none;
+      font-size:14px;
+    }
+
+    .nav-links a:hover{
+      color:var(--green);
+    }
+
+    /* Hero */
+
+    .hero{
+      text-align:center;
+      padding:90px 0 65px;
+      background:
+        radial-gradient(circle at top left, rgba(34,197,94,.25), transparent 35%),
+        radial-gradient(circle at top right, rgba(56,189,248,.18), transparent 35%);
+    }
+
+    .badge{
+      display:inline-block;
+      padding:9px 16px;
+      border-radius:30px;
+      background:rgba(56,189,248,.10);
+      color:var(--blue);
+      border:1px solid rgba(56,189,248,.30);
+      font-weight:bold;
+      margin-bottom:20px;
+    }
+
+    .hero h1{
+      font-size:clamp(40px,7vw,72px);
+      line-height:1.08;
+      margin-bottom:20px;
+    }
+
+    .hero h1 span{
+      color:var(--green);
+    }
+
+    .hero p{
+      max-width:760px;
+      margin:auto;
+      color:var(--text);
+      font-size:18px;
+    }
+
+    .hero-buttons{
+      display:flex;
+      justify-content:center;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-top:30px;
+    }
+
+    .btn{
+      display:inline-block;
+      text-decoration:none;
+      padding:14px 22px;
+      border-radius:12px;
+      font-weight:bold;
+      transition:.3s;
+    }
+
+    .btn:hover{
+      transform:translateY(-3px);
+    }
+
+    .btn-primary{
+      background:var(--green);
+      color:#052e16;
+    }
+
+    .btn-secondary{
+      border:1px solid var(--border);
+      color:var(--white);
+      background:var(--card);
+    }
+
+    /* Search */
+
+    .search-section{
+      padding:40px 0 10px;
+    }
+
+    .search-box{
+      display:grid;
+      grid-template-columns:1fr auto;
+      gap:15px;
+      background:var(--card);
+      padding:18px;
+      border-radius:18px;
+      border:1px solid var(--border);
+    }
+
+    .search-input{
+      width:100%;
+      padding:13px 15px;
+      border-radius:10px;
+      border:1px solid var(--border);
+      background:#0a1627;
+      color:var(--white);
+      font-size:16px;
+    }
+
+    .categories{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+    }
+
+    .category-btn{
+      border:1px solid var(--border);
+      background:#0a1627;
+      color:var(--white);
+      padding:10px 13px;
+      border-radius:30px;
+      cursor:pointer;
+    }
+
+    .category-btn.active{
+      background:var(--green);
+      color:#052e16;
+      border-color:var(--green);
+      font-weight:bold;
+    }
+
+    /* Section */
+
+    section{
+      padding:65px 0;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:40px;
+    }
+
+    .section-title h2{
+      font-size:clamp(32px,5vw,44px);
+      margin-bottom:10px;
+    }
+
+    .section-title p{
+      color:var(--muted);
+    }
+
+    /* Books */
+
+    .books-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:22px;
+    }
+
+    .book-card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:20px;
+      overflow:hidden;
+      transition:.3s;
+    }
+
+    .book-card:hover{
+      transform:translateY(-7px);
+      border-color:var(--green);
+      box-shadow:0 20px 45px rgba(0,0,0,.3);
+    }
+
+    .book-cover{
+      height:300px;
+      display:grid;
+      place-items:center;
+      text-align:center;
+      background:
+        linear-gradient(135deg, rgba(56,189,248,.15), rgba(34,197,94,.15)),
+        #0a1627;
+      border-bottom:1px solid var(--border);
+      padding:20px;
+    }
+
+    .book-cover .emoji{
+      font-size:80px;
+      margin-bottom:12px;
+    }
+
+    .book-cover strong{
+      font-size:23px;
+      line-height:1.2;
+    }
+
+    .book-info{
+      padding:20px;
+    }
+
+    .book-title{
+      font-size:22px;
+      margin-bottom:8px;
+    }
+
+    .author,
+    .category{
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    .price-row{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:15px;
+      margin:18px 0;
+    }
+
+    .price{
+      font-size:26px;
+      color:var(--yellow);
+      font-weight:bold;
+    }
+
+    .stock{
+      font-size:13px;
+      color:var(--green);
+      background:rgba(34,197,94,.10);
+      border:1px solid rgba(34,197,94,.25);
+      padding:6px 10px;
+      border-radius:30px;
+    }
+
+    .order-btn{
+      display:block;
+      width:100%;
+      text-align:center;
+      text-decoration:none;
+      padding:13px;
+      border-radius:10px;
+      background:#25d366;
+      color:#052e16;
+      font-weight:bold;
+    }
+
+    .order-btn:hover{
+      opacity:.9;
+    }
+
+    /* How to order */
+
+    .steps{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:20px;
+    }
+
+    .step{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:18px;
+      padding:25px;
+      text-align:center;
+    }
+
+    .step-number{
+      width:48px;
+      height:48px;
+      margin:0 auto 15px;
+      display:grid;
+      place-items:center;
+      background:var(--green);
+      color:#052e16;
+      border-radius:50%;
+      font-weight:bold;
+      font-size:20px;
+    }
+
+    .step p{
+      color:var(--text);
+    }
+
+    /* CTA */
+
+    .cta{
+      text-align:center;
+      border-radius:24px;
+      padding:50px 25px;
+      background:
+        linear-gradient(135deg, rgba(34,197,94,.15), rgba(56,189,248,.12)),
+        var(--card);
+      border:1px solid var(--border);
+    }
+
+    .cta h2{
+      font-size:clamp(30px,5vw,44px);
+      margin-bottom:12px;
+    }
+
+    .cta p{
+      color:var(--text);
+      margin-bottom:22px;
+    }
+
+    /* Footer */
+
+    footer{
+      text-align:center;
+      padding:35px 15px;
+      border-top:1px solid var(--border);
+      color:var(--muted);
+    }
+
+    /* Floating WhatsApp */
+
+    .floating-whatsapp{
+      position:fixed;
+      right:20px;
+      bottom:20px;
+      width:60px;
+      height:60px;
+      border-radius:50%;
+      background:#25d366;
+      display:grid;
+      place-items:center;
+      text-decoration:none;
+      font-size:28px;
+      z-index:999;
+      box-shadow:0 10px 30px rgba(0,0,0,.4);
+    }
+
+    .empty{
+      display:none;
+      padding:30px;
+      text-align:center;
+      color:var(--muted);
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:15px;
+    }
+
+    /* Responsive */
+
+    @media(max-width:900px){
+      .books-grid{
+        grid-template-columns:1fr 1fr;
+      }
+
+      .search-box{
+        grid-template-columns:1fr;
+      }
+
+      .steps{
+        grid-template-columns:1fr;
+      }
+    }
+
+    @media(max-width:600px){
+      .books-grid{
+        grid-template-columns:1fr;
+      }
+
+      .nav-links{
+        display:none;
+      }
+
+      .hero{
+        padding:70px 0 55px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="container nav-wrap">
+
+      <div class="brand">
+        📚 Quantum <span>Book Store</span>
+      </div>
+
+      <div class="nav-links">
+        <a href="#books">বই</a>
+        <a href="#order">অর্ডার</a>
+        <a href="#contact">যোগাযোগ</a>
+      </div>
+
+    </div>
+  </nav>
+
+  <header class="hero">
+
+    <div class="container">
+
+      <div class="badge">
+        📚 আপনার পছন্দের বই, এক ক্লিকেই অর্ডার
+      </div>
+
+      <h1>
+        পড়ুন, শিখুন, এগিয়ে যান —
+        <span>Quantum Book Store</span>
+      </h1>
+
+      <p>
+        আপনার পছন্দের বই খুঁজুন, দাম দেখুন এবং সরাসরি WhatsApp-এ অর্ডার করুন।
+        কোনো জটিল Checkout নেই।
+      </p>
+
+      <div class="hero-buttons">
+
+        <a class="btn btn-primary" href="#books">
+          বই দেখুন
+        </a>
+
+        <a class="btn btn-secondary"
+           href="https://wa.me/8801765797851"
+           target="_blank">
+          WhatsApp করুন
+        </a>
+
+      </div>
+
+    </div>
+
+  </header>
+
+  <div class="search-section">
+
+    <div class="container">
+
+      <div class="search-box">
+
+        <input
+          id="searchInput"
+          class="search-input"
+          type="search"
+          placeholder="বই বা লেখকের নাম লিখে খুঁজুন..."
+        >
+
+        <div class="categories">
+
+          <button class="category-btn active" data-category="সব">
+            সব
+          </button>
+
+          <button class="category-btn" data-category="ব্যবসা">
+            ব্যবসা
+          </button>
+
+          <button class="category-btn" data-category="আত্মউন্নয়ন">
+            আত্মউন্নয়ন
+          </button>
+
+          <button class="category-btn" data-category="ইসলামিক">
+            ইসলামিক
+          </button>
+
+          <button class="category-btn" data-category="উপন্যাস">
+            উপন্যাস
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <section id="books">
+
+    <div class="container">
+
+      <div class="section-title">
+
+        <h2>আমাদের বইসমূহ</h2>
+
+        <p>
+          পছন্দের বই নির্বাচন করে সরাসরি WhatsApp-এ অর্ডার করুন।
+        </p>
+
+      </div>
+
+      <div id="booksGrid" class="books-grid">
+
+        <!-- BOOK 1 -->
+
+        <article class="book-card"
+                 data-title="রিচ ড্যাড পুওর ড্যাড"
+                 data-author="রবার্ট কিয়োসাকি"
+                 data-category="ব্যবসা">
+
+          <div class="book-cover">
+
+            <div>
+
+              <div class="emoji">
+                💰
+              </div>
+
+              <strong>
+                রিচ ড্যাড পুওর ড্যাড
+              </strong>
+
+            </div>
+
+          </div>
+
+          <div class="book-info">
+
+            <h3 class="book-title">
+              রিচ ড্যাড পুওর ড্যাড
+            </h3>
+
+            <p class="author">
+              লেখক: রবার্ট কিয়োসাকি
+            </p>
+
+            <p class="category">
+              ক্যাটাগরি: ব্যবসা
+            </p>
+
+            <div class="price-row">
+
+              <div class="price">
+                ৳350
+              </div>
+
+              <div class="stock">
+                স্টকে আছে
+              </div>
+
+            </div>
+
+            <a
+              class="order-btn"
+              target="_blank"
+              href="https://wa.me/8801765797851?text=আমি%20রিচ%20ড্যাড%20পুওর%20ড্যাড%20বইটি%20অর্ডার%20করতে%20চাই।">
+              💬 WhatsApp-এ অর্ডার করুন
+            </a>
+
+          </div>
+
+        </article>
+
+        <!-- BOOK 2 -->
+
+        <article class="book-card"
+                 data-title="দ্য সাইকোলজি অব মানি"
+                 data-author="মরগান হাউজেল"
+                 data-category="ব্যবসা">
+
+          <div class="book-cover">
+
+            <div>
+
+              <div class="emoji">
+                🧠
+              </div>
+
+              <strong>
+                দ্য সাইকোলজি অব মানি
+              </strong>
+
+            </div>
+
+          </div>
+
+          <div class="book-info">
+
+            <h3 class="book-title">
+              দ্য সাইকোলজি অব মানি
+            </h3>
+
+            <p class="author">
+              লেখক: মরগান হাউজেল
+            </p>
+
+            <p class="category">
+              ক্যাটাগরি: ব্যবসা
+            </p>
+
+            <div class="price-row">
+
+              <div class="price">
+                ৳380
+              </div>
+
+              <div class="stock">
+                স্টকে আছে
+              </div>
+
+            </div>
+
+            <a
+              class="order-btn"
+              target="_blank"
+              href="https://wa.me/8801765797851?text=আমি%20দ্য%20সাইকোলজি%20অব%20মানি%20বইটি%20অর্ডার%20করতে%20চাই।">
+              💬 WhatsApp-এ অর্ডার করুন
+            </a>
+
+          </div>
+
+        </article>
+
+        <!-- BOOK 3 -->
+
+        <article class="book-card"
+                 data-title="অ্যাটমিক হ্যাবিটস"
+                 data-author="জেমস ক্লিয়ার"
+                 data-category="আত্মউন্নয়ন">
+
+          <div class="book-cover">
+
+            <div>
+
+              <div class="emoji">
+                ⚡
+              </div>
+
+              <strong>
+                অ্যাটমিক হ্যাবিটস
+              </strong>
+
+            </div>
+
+          </div>
+
+          <div class="book-info">
+
+            <h3 class="book-title">
+              অ্যাটমিক হ্যাবিটস
+            </h3>
+
+            <p class="author">
+              লেখক: জেমস ক্লিয়ার
+            </p>
+
+            <p class="category">
+              ক্যাটাগরি: আত্মউন্নয়ন
+            </p>
+
+            <div class="price-row">
+
+              <div class="price">
+                ৳420
+              </div>
+
+              <div class="stock">
+                স্টকে আছে
+              </div>
+
+            </div>
+
+            <a
+              class="order-btn"
+              target="_blank"
+              href="https://wa.me/8801765797851?text=আমি%20অ্যাটমিক%20হ্যাবিটস%20বইটি%20অর্ডার%20করতে%20চাই।">
+              💬 WhatsApp-এ অর্ডার করুন
+            </a>
+
+          </div>
+
+        </article>
+
+        <!-- BOOK 4 -->
+
+        <article class="book-card"
+                 data-title="দ্য ৭ হ্যাবিটস"
+                 data-author="স্টিফেন কোভি"
+                 data-category="আত্মউন্নয়ন">
+
+          <div class="book-cover">
+
+            <div>
+
+              <div class="emoji">
+                🎯
+              </div>
+
+              <strong>
+                দ্য ৭ হ্যাবিটস
+              </strong>
+
+            </div>
+
+          </div>
+
+          <div class="book-info">
+
+            <h3 class="book-title">
+              দ্য ৭ হ্যাবিটস
+            </h3>
+
+            <p class="author">
+              লেখক: স্টিফেন কোভি
+            </p>
+
+            <p class="category">
+              ক্যাটাগরি: আত্মউন্নয়ন
+            </p>
+
+            <div class="price-row">
+
+              <div class="price">
+                ৳400
+              </div>
+
+              <div class="stock">
+                স্টকে আছে
+              </div>
+
+            </div>
+
+            <a
+              class="order-btn"
+              target="_blank"
+              href="https://wa.me/8801765797851?text=আমি%20দ্য%207%20হ্যাবিটস%20বইটি%20অর্ডার%20করতে%20চাই।">
+              💬 WhatsApp-এ অর্ডার করুন
+            </a>
+
+          </div>
+
+        </article>
+
+        <!-- BOOK 5 -->
+
+        <article class="book-card"
+                 data-title="ইসলামিক জীবনব্যবস্থা"
+                 data-author="নমুনা লেখক"
+                 data-category="ইসলামিক">
+
+          <div class="book-cover">
+
+            <div>
+
+              <div class="emoji">
+                🕌
+              </div>
+
+              <strong>
+                ইসলামিক জীবনব্যবস্থা
+              </strong>
+
+            </div>
+
+          </div>
+
+          <div class="book-info">
+
+            <h3 class="book-title">
+              ইসলামিক জীবনব্যবস্থা
+            </h3>
+
+            <p class="author">
+              লেখক: নমুনা লেখক
+            </p>
+
+            <p class="category">
+              ক্যাটাগরি: ইসলামিক
+            </p>
+
+            <div class="price-row">
+
+              <div class="price">
+                ৳300
+              </div>
+
+              <div class="stock">
+                স্টকে আছে
+              </div>
+
+            </div>
+
+            <a
+              class="order-btn"
+              target="_blank"
+              href="https://wa.me/8801765797851?text=আমি%20ইসলামিক%20জীবনব্যবস্থা%20বইটি%20অর্ডার%20করতে%20চাই।">
+              💬 WhatsApp-এ অর্ডার করুন
+            </a>
+
+          </div>
+
+        </article>
+
+        <!-- BOOK 6 -->
+
+        <article class="book-card"
+                 data-title="জনপ্রিয় বাংলা উপন্যাস"
+                 data-author="নমুনা লেখক"
+                 data-category="উপন্যাস">
+
+          <div class="book-cover">
+
+            <div>
+
+              <div class="emoji">
+                📖
+              </div>
+
+              <strong>
+                জনপ্রিয় বাংলা উপন্যাস
+              </strong>
+
+            </div>
+
+          </div>
+
+          <div class="book-info">
+
+            <h3 class="book-title">
+              জনপ্রিয় বাংলা উপন্যাস
+            </h3>
+
+            <p class="author">
+              লেখক: নমুনা লেখক
+            </p>
+
+            <p class="category">
+              ক্যাটাগরি: উপন্যাস
+            </p>
+
+            <div class="price-row">
+
+              <div class="price">
+                ৳280
+              </div>
+
+              <div class="stock">
+                স্টকে আছে
+              </div>
+
+            </div>
+
+            <a
+              class="order-btn"
+              target="_blank"
+              href="https://wa.me/8801765797851?text=আমি%20জনপ্রিয়%20বাংলা%20উপন্যাস%20বইটি%20অর্ডার%20করতে%20চাই।">
+              💬 WhatsApp-এ অর্ডার করুন
+            </a>
+
+          </div>
+
+        </article>
+
+      </div>
+
+      <div id="emptyState" class="empty">
+        কোনো বই পাওয়া যায়নি।
+      </div>
+
+    </div>
+
+  </section>
+
+  <section id="order">
+
+    <div class="container">
+
+      <div class="section-title">
+
+        <h2>
+          কীভাবে অর্ডার করবেন?
+        </h2>
+
+        <p>
+          মাত্র ৩টি সহজ ধাপে আপনার বই অর্ডার করুন।
+        </p>
+
+      </div>
+
+      <div class="steps">
+
+        <div class="step">
+
+          <div class="step-number">
+            1
+          </div>
+
+          <h3>
+            বই পছন্দ করুন
+          </h3>
+
+          <p>
+            সার্চ বা ক্যাটাগরি ব্যবহার করে আপনার পছন্দের বই খুঁজুন।
+          </p>
+
+        </div>
+
+        <div class="step">
+
+          <div class="step-number">
+            2
+          </div>
+
+          <h3>
+            WhatsApp বাটনে চাপুন
+          </h3>
+
+          <p>
+            বইয়ের নিচে থাকা WhatsApp Order বাটনে ক্লিক করুন।
+          </p>
+
+        </div>
+
+        <div class="step">
+
+          <div class="step-number">
+            3
+          </div>
+
+          <h3>
+            অর্ডার নিশ্চিত করুন
+          </h3>
+
+          <p>
+            WhatsApp-এ আপনার নাম, ঠিকানা ও ফোন নম্বর পাঠিয়ে অর্ডার নিশ্চিত করুন।
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section id="contact">
+
+    <div class="container">
+
+      <div class="cta">
+
+        <h2>
+          আপনার পছন্দের বই খুঁজে পাচ্ছেন না?
+        </h2>
+
+        <p>
+          WhatsApp-এ বইয়ের নাম পাঠান। বইটি পাওয়া গেলে আপনাকে জানানো হবে।
+        </p>
+
+        <a
+          class="btn btn-primary"
+          target="_blank"
+          href="https://wa.me/8801765797851?text=আমি%20একটি%20বই%20খুঁজছি।">
+          💬 WhatsApp-এ বইয়ের নাম পাঠান
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <footer>
+
+    <p>
+      Quantum Book Store
+    </p>
+
+    <p>
+      📞 01765797851
+    </p>
+
+    <p>
+      © 2026 All Rights Reserved
+    </p>
+
+  </footer>
+
+  <a
+    class="floating-whatsapp"
+    href="https://wa.me/8801765797851"
+    target="_blank"
+    title="WhatsApp">
+    💬
+  </a>
+
+  <script>
+
+    const searchInput =
+      document.getElementById("searchInput");
+
+    const categoryButtons =
+      document.querySelectorAll(".category-btn");
+
+    const bookCards =
+      document.querySelectorAll(".book-card");
+
+    const emptyState =
+      document.getElementById("emptyState");
+
+    let selectedCategory = "সব";
+
+    function filterBooks(){
+
+      const query =
+        searchInput.value
+        .trim()
+        .toLowerCase();
+
+      let visibleBooks = 0;
+
+      bookCards.forEach(card => {
+
+        const title =
+          card.dataset.title.toLowerCase();
+
+        const author =
+          card.dataset.author.toLowerCase();
+
+        const category =
+          card.dataset.category;
+
+        const searchMatch =
+          title.includes(query) ||
+          author.includes(query);
+
+        const categoryMatch =
+          selectedCategory === "সব" ||
+          category === selectedCategory;
+
+        if(searchMatch && categoryMatch){
+
+          card.style.display = "block";
+          visibleBooks++;
+
+        }else{
+
+          card.style.display = "none";
+
+        }
+
+      });
+
+      emptyState.style.display =
+        visibleBooks === 0
+        ? "block"
+        : "none";
+
+    }
+
+    searchInput.addEventListener(
+      "input",
+      filterBooks
+    );
+
+    categoryButtons.forEach(button => {
+
+      button.addEventListener(
+        "click",
+        () => {
+
+          categoryButtons.forEach(btn =>
+            btn.classList.remove("active")
+          );
+
+          button.classList.add("active");
+
+          selectedCategory =
+            button.dataset.category;
+
+          filterBooks();
+
+        }
+      );
+
+    });
+
+  </script>
+
+</body>
+</html>
